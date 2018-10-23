@@ -11,3 +11,9 @@
 
 (Ключ типа String (24 байта) + значение(java object все поля которого - строки) String(~24 байта) * numOfCol(8)) * numOfObjects(~8000). Итого ~ 1 728 000 байт
 
+### Для sql database
+
+(String + id (Int)) * numOfAuth + (String * ObjNumOfFields + id (Int)) * numOfObj  + (String * AnsNumOfFields + id (Int))*numOfAns + (String * DistNumOfFields + id (Int)) * numOfDist + (String * BasisNumOfFields + id (Int)) * numOfBasis
+(String * SecCatNumOfFields + id (Int)) * numOfSecCat ~ (24 + 4) * 6000 + (24 * 4 + 4) * 8000 + (24 * 1 + 4) * 500 + (24 * 3 + 4) * 18 + (24 * 3 + 4) * 8000 + (24 + 4)*100 ~  168 000 + 800 000 + 14 000 + 1 368 + 608 000 + 2 800 ~ 1 600 000
+
+Но мы рассматривали ER диаграмму без учета дополнительной памяти для связи таблиц, поэтому мы можем утерждать, что в нашем случае объемы затрачиваемой памяти будут идентичны
